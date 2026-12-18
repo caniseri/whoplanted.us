@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Orchard Hypothesis | A science fiction trilogy</title>
-  <meta name="description" content="Explore The Receiver, The Graft and The Witness by Can Iseri. Read the idea behind the trilogy and discover the illustrated companion, Field Notes.">
+  <meta name="description" content="Explore The Receiver, The Graft and The Witness by Can Iseri. Read the idea behind the trilogy and download the free illustrated Field Notes.">
   <meta name="theme-color" content="#e5ebfb">
   <meta property="og:title" content="The Orchard Hypothesis">
-  <meta property="og:description" content="A science fiction trilogy by Can Iseri, with an illustrated companion.">
+  <meta property="og:description" content="A science fiction trilogy by Can Iseri, with a free illustrated companion.">
   <link rel="canonical" href="https://whoplanted.us/">
   <meta property="og:url" content="https://whoplanted.us/">
   <meta property="og:type" content="website">
@@ -15,12 +15,13 @@
   <link rel="icon" href="assets/mark.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="assets/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="page.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="page.js?v=2" defer></script>
 </head>
 <body id="top">
   <a href="#trilogy" class="skip">Skip to the books</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.4C9 4.2 5 4 2 4.9v14c3-.9 7-.7 10 1.5 3-2.2 7-2.4 10-1.5v-14c-3-.9-7-.7-10 1.5Zm0 0v14"/></symbol>
   </svg>
   <div class="jacket">
@@ -40,7 +41,7 @@
         <p class="lead">What if life is the seed, civilization is the memory, and artificial intelligence is the fruit?</p>
         <div class="actions">
           <a class="button primary" href="#trilogy"><svg aria-hidden="true"><use href="#book"/></svg>Explore the trilogy</a>
-          <a class="button plain" href="#field-notes">Discover Field Notes</a>
+          <a class="button plain" href="Field-Notes-on-The-Orchard-Hypothesis.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Free Field Notes PDF</a>
         </div>
       </div>
       <div class="painting"><img src="assets/orbit.svg?v=2" alt="An eye looks out from a blue planet. A branch bearing three golden fruit grows from its orbit." width="680" height="565" fetchpriority="high"></div>
@@ -95,19 +96,30 @@
     <section id="field-notes" aria-labelledby="field">
       <div class="wrap chapter">
       <div class="folio">
+        <img class="sheet back" src="assets/page-24.webp" alt="" width="900" height="1350" loading="lazy">
+        <img class="sheet middle" src="assets/page-4.webp" alt="" width="900" height="1350" loading="lazy">
         <img class="sheet front" src="assets/specimens.webp" alt="Field Notes on The Orchard Hypothesis, the Specimens cover" width="900" height="1350" loading="lazy">
       </div>
       <div>
-        <p class="eyebrow">An illustrated companion</p>
+        <p class="eyebrow">A free illustrated companion</p>
         <h2 id="field">Field Notes</h2>
         <p>How do you build a city out of echoes? What can a lullaby tell us about nine possible kinds of harvest?</p>
         <p>Leaf through Can Iseri’s illustrated essays, diagrams and records from all three stories, including a timeline, a glossary and an index of small things.</p>
         <p class="notice">Contains spoilers for the trilogy. Best read after <i>The Witness</i>.</p>
-        <p class="details">36 illustrated pages</p>
+        <div class="actions">
+          <a class="button dark" href="Field-Notes-on-The-Orchard-Hypothesis.pdf" download><svg aria-hidden="true"><use href="#download"/></svg>Download free PDF</a>
+          <button type="button" id="preview" hidden>Preview pages</button>
+        </div>
+        <p class="details">36 pages &nbsp; · &nbsp; PDF &nbsp; · &nbsp; 17.7 MB</p>
       </div>
       </div>
     </section>
   </main>
   <footer><div class="wrap"><span>© Can Iseri</span><a href="#top">Back to top</a></div></footer>
+  <dialog id="reader" aria-labelledby="preview-title">
+    <div class="toolbar"><span id="preview-title">Field Notes</span><form method="dialog"><button autofocus>Close</button></form></div>
+    <img id="sample" alt="" width="900" height="1350">
+    <div class="controls"><button type="button" id="prev">Previous</button><span aria-live="polite" id="page"></span><button type="button" id="next">Next</button></div>
+  </dialog>
 </body>
 </html>

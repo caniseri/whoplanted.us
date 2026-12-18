@@ -26,3 +26,43 @@ document.addEventListener("keydown", event => {
     menu.focus();
   }
 });
+
+const reader = document.getElementById("reader");
+const preview = document.getElementById("preview");
+const sample = document.getElementById("sample");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const page = document.getElementById("page");
+const leaves = [
+  [4, "A world takes root. An imagined seed at the edge of a host atmosphere."],
+  [13, "Of sections and shadows. A diagram of a sphere passing through a plane."],
+  [18, "A tree for one recipient. Nia’s crayon drawing for Mama’s listening robot."],
+  [24, "A bird behind the shoulder. A city inside the outline of a blue bird."]
+];
+let current;
+function showPage(index) {
+  if (!leaves[index]) return;
+  current = index;
+  const [number, description] = leaves[index];
+  sample.src = "assets/page-" + number + ".webp";
+  sample.alt = description;
+  page.textContent = "Page " + number;
+  prev.disabled = index === 0;
+  next.disabled = index === leaves.length - 1;
+}
+if (typeof reader.showModal === "function") {
+  preview.hidden = false;
+  preview.addEventListener("click", () => {
+    showPage(0);
+    reader.showModal();
+  });
+  prev.addEventListener("click", () => showPage(current - 1));
+  next.addEventListener("click", () => showPage(current + 1));
+  reader.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") showPage(current - 1);
+    if (e.key === "ArrowRight") showPage(current + 1);
+  });
+  reader.addEventListener("click", e => {
+    if (e.target === reader) reader.close();
+  });
+}
