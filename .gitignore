@@ -1,0 +1,9 @@
+.DS_Store
+.env*
+*.docx
+*.epub
+*.kpf
+*.zip
+*.key
+.openai/
+node_modules/

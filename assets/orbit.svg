@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 565" fill="none">
+  <style>
+    /* The SVG is loaded as an image. Keep motion preferences local to it. */
+    @media (prefers-reduced-motion: no-preference) {
+      .aperture {
+        transform-origin: 321px 294px;
+        animation: blink 23s ease-in-out infinite;
+      }
+      .branch {
+        transform-origin: 321px 294px;
+        animation: sway 17s ease-in-out infinite;
+      }
+      /* Short arcs along the printed orbits, with independent periods. */
+      .outer {
+        transform-origin: 231px 164px;
+        animation: drift 31s ease-in-out -2s infinite;
+      }
+      .inner {
+        transform-origin: 405px 462px;
+        animation: drift 37s ease-in-out -17s infinite reverse;
+      }
+      .moon {
+        transform-origin: 103px 385px;
+        animation: drift 29s ease-in-out -19s infinite;
+      }
+    }
+    @keyframes blink {
+      0%, 23%, 24.55%, 84%, 85.55%, 100% { transform: scaleY(1); }
+      23.6%, 84.6% { transform: scaleY(0.012); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-.55deg); }
+      50% { transform: rotate(.55deg); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+  </style>
+  <defs>
+    <circle id="world" cx="321" cy="295" r="218"/>
+    <clipPath id="edge"><use href="#world"/></clipPath>
+    <clipPath id="lids">
+      <path class="aperture" d="M144 294Q321 104 498 294Q321 481 144 294Z"/>
+    </clipPath>
+    <g id="lines" stroke-width="1.45" stroke="#b4d7ff">
+      <path d="M60 350C220 298 255 555 560 380"/>
+      <path d="M60 362C220 311 255 562 560 394"/>
+      <path d="M60 374C220 324 255 569 560 408"/>
+      <path d="M60 386C220 337 255 576 560 422"/>
+      <path d="M60 398C220 350 255 583 560 436"/>
+      <path d="M60 410C220 363 255 590 560 450"/>
+      <path d="M60 422C220 376 255 597 560 464"/>
+      <path d="M60 434C220 389 255 604 560 478"/>
+      <path d="M60 446C220 402 255 611 560 492"/>
+      <path d="M60 458C220 415 255 618 560 506"/>
+      <path d="M60 470C220 428 255 625 560 520"/>
+      <path d="M60 482C220 441 255 632 560 534"/>
+      <path d="M60 494C220 454 255 639 560 548"/>
+      <path d="M60 506C220 467 255 646 560 562"/>
+    </g>
+    <g id="cross" stroke="#151826" stroke-width="1.25"><path d="M0-9V9M-9 0H9"/></g>
+    <pattern id="dots" width="4.4" height="4.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r="1" fill="#0c184d"/>
+    </pattern>
+  </defs>
+  <g stroke="#13192b" stroke-width="1.5">
+    <ellipse cx="321" cy="295" rx="324" ry="103" transform="rotate(-26 321 295)"/>
+    <ellipse cx="321" cy="295" rx="282" ry="122" transform="rotate(51 321 295)"/>
+  </g>
+  <g class="outer">
+    <circle cx="138" cy="108" r="56" fill="#fb4a2b"/>
+    <circle cx="138" cy="108" r="44" fill="url(#dots)" opacity=".26"/>
+  </g>
+  <use href="#world" fill="#1646cf"/>
+  <g clip-path="url(#edge)">
+    <path fill="#102e9d" d="M106 291Q320 120 557 281L559 548 80 547Z"/>
+    <path fill="#112270" d="M82 300Q338 477 552 296L571 535 80 528Z"/>
+    <use href="#lines"/>
+    <path d="M52 212Q217 223 321 295" stroke="#12204f" stroke-width="6"/>
+    <g clip-path="url(#lids)">
+      <rect x="144" y="198" width="354" height="192" fill="#fffaeb"/>
+      <circle cx="321" cy="294" r="94.4" fill="#ffb90d"/>
+      <circle cx="321" cy="294" r="70.5" stroke="#161926" stroke-width="1.6"/>
+      <circle cx="321" cy="294" r="51.5" fill="#151824"/>
+      <circle cx="300" cy="272" r="12" fill="#fff9e9"/>
+    </g>
+  </g>
+  <g class="branch">
+    <g stroke="#141825" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M321 294 460 155V65"/>
+      <path d="M405 210 405 142 371 108"/>
+      <path d="M460 155H534L593 96"/>
+    </g>
+    <path d="M458 128Q463 70 520 69Q514 124 458 128ZM403 178Q343 175 337 136Q391 131 403 178Z" fill="#151824"/>
+    <g fill="#ffbd08" stroke="#141825" stroke-width="3">
+      <circle cx="460" cy="52" r="32"/>
+      <circle cx="593" cy="96" r="24"/>
+      <circle cx="371" cy="108" r="18"/>
+    </g>
+  </g>
+  <g clip-path="url(#edge)">
+    <path d="M-3 295A324 103 0 0 0 645 295" transform="rotate(-26 321 295)" stroke="#fffbea" stroke-width="2"/>
+  </g>
+  <g class="inner">
+    <circle cx="552" cy="452" r="39" fill="#f94825"/>
+    <circle cx="552" cy="452" r="51" stroke="#151824" stroke-width="1.2"/>
+  </g>
+  <circle class="moon" cx="99" cy="477" r="15" fill="#ffb907" stroke="#131928" stroke-width="2"/>
+  <use href="#cross" x="49" y="273"/><use href="#cross" x="610" y="339"/>
+  <use href="#cross" x="225" y="536"/>
+</svg>
