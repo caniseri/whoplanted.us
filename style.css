@@ -70,6 +70,7 @@ article p:not(.eyebrow){max-width:34ch;margin-bottom:1.6rem;font-size:1.0625rem;
 .chapter p+p{margin-top:.85em}
 .plate{width:100%;border:7px solid white;transform:rotate(-2deg);box-shadow:0 16px 32px #10264824,0 1px 5px #10264819}
 #hypothesis .eyebrow{color:var(--title)}
+.harvest-line{display:block;margin-top:.65em;color:var(--title);font:650 clamp(1.25rem,2vw,1.625rem)/1.2 Display,Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance}
 #field-notes{background:var(--blue);color:white}
 #field-notes .eyebrow{color:#ffd044}
 #field-notes .chapter{padding-block:clamp(5.5rem,8.5vw,9rem)}
@@ -156,6 +157,7 @@ html:has(dialog[open]){overflow:hidden}
   .details{margin-top:.4rem}
 }
 @media(max-width:23rem){
+  .harvest-line{font-size:1.1875rem}
   .hero .actions{flex-direction:column;gap:.3rem}
   .hero .primary{padding-inline:1.25rem}
 }
